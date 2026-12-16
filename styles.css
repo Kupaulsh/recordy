@@ -1,0 +1,113 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  background: #f7f5f0;
+  color: #1c2321;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.disp {
+  font-family: "Space Grotesk", sans-serif;
+}
+.mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+.rowhover:hover {
+  background: #f1eee6;
+}
+.cellbtn:hover {
+  filter: brightness(0.95);
+}
+
+/* Container queries key off the actual rendered app width, not the browser
+   window — important once this is wrapped by Capacitor, where the webview
+   IS the whole screen but layout should still adapt sensibly. */
+.app-shell {
+  container-type: inline-size;
+  container-name: shell;
+}
+.main-col {
+  container-type: inline-size;
+  container-name: main;
+  flex: 1;
+  min-width: 0;
+  padding: 24px 28px;
+  overflow: auto;
+}
+
+.layout-row {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+.split-row {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.split-fixed {
+  width: 260px;
+  flex-shrink: 0;
+}
+.split-grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.stat-tiles {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.name-lists {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@container shell (max-width: 420px) {
+  .layout-row {
+    flex-direction: column;
+  }
+}
+@container main (max-width: 560px) {
+  .split-row {
+    flex-direction: column;
+  }
+  .split-fixed {
+    width: 100%;
+  }
+}
+@container main (max-width: 460px) {
+  .name-lists {
+    grid-template-columns: 1fr;
+  }
+}
+@container main (max-width: 380px) {
+  .main-col {
+    padding: 16px;
+  }
+}
+
+/* Safe-area padding for notches/home indicators once wrapped by Capacitor */
+.app-shell {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
